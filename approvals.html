@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#222046" />
+    <title>Approvals | Kent Travel Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand-row"><a class="brand" href="index.html"><img src="assets/kent-logo.png" alt="Kent" /></a><div class="side-label">Travel Hub<small>INTERNAL PORTAL</small></div></div>
+        <nav><a class="nav-link" href="index.html"><span>⌂</span><b>Home</b></a><a class="nav-link" href="new-request.html"><span>＋</span><b>New request</b></a><a class="nav-link" href="my-requests.html"><span>▤</span><b>My requests</b></a><a class="nav-link" href="calendar.html"><span>▦</span><b>Calendar</b></a><a class="nav-link active" href="approvals.html" aria-current="page"><span>✓</span><b>Approvals</b></a><a class="nav-link" href="travel-admin.html"><span>✈</span><b>Travel admin</b></a><a class="nav-link" href="user-access.html"><span>⚙</span><b>User access</b></a><a class="nav-link" href="reconciliation.html"><span>↻</span><b>Reconciliation</b></a><a class="nav-link" href="reports.html"><span>▥</span><b>Reports</b></a><a class="nav-link" href="notifications.html"><span>♧</span><b>Notifications</b></a></nav>
+        <div class="side-bottom"><div class="help"><i class="help-mark">?</i><span><strong>Need help?</strong><small>Contact the travel desk</small></span></div><div class="profile"><i>PM</i><span><strong>Approval preview</strong><small id="approvalProfileRole">Project manager</small></span></div></div>
+      </aside>
+      <main class="main">
+        <header class="topbar"><button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button><div>Kent <span>/</span> Travel Hub <span>/</span> <b>Approvals</b></div><div class="top-right"><time></time><a href="notifications.html" aria-label="Notifications">♧</a><i>PM</i></div></header>
+        <div class="content approval-content">
+          <div class="page-title approval-page-title"><div><small>REQUEST WORKFLOW</small><h1>Approvals</h1><p>Review assigned work or view the full approval queue.</p></div><span class="approval-demo-tag">TWO-STEP REVIEW</span></div>
+          <section class="approval-flow card" aria-label="Approval sequence"><div class="approval-flow-step active" id="pmFlowStep"><span>1</span><div><small>FIRST REVIEW</small><strong>Project Manager</strong><em>Purpose · project · dates</em></div></div><div class="approval-flow-link"></div><div class="approval-flow-step" id="fmFlowStep"><span>2</span><div><small>SECOND REVIEW</small><strong>Finance Manager</strong><em>Cost · budget · funding</em></div><b class="flow-lock">After PM</b></div><p>Finance review becomes available only after the assigned Project Manager approves the line item.</p></section>
+          <section class="approval-controls card"><div><small>APPROVAL WORKSPACE</small><h2>Travel line items</h2><p>All approvers and all statuses are selected by default.</p></div><div class="approval-control-fields"><label>View<select id="approvalRole"><option value="admin">All approvals</option><option value="pm">Project Manager (PM)</option><option value="fm">Finance Manager (FM)</option></select></label><label id="approvalApproverWrap">Approver<select id="approvalApprover"></select></label><label id="approvalFilterWrap">Status<select id="approvalFilter"><option value="all">All statuses</option><option value="Pending">Pending</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option></select></label></div></section>
+          <section class="approval-summary-grid" aria-label="Queue summary"><article class="card"><span class="approval-summary-symbol pending">◷</span><div><small id="approvalPendingLabel">PENDING ITEMS</small><strong id="approvalPendingCount">0</strong></div></article><article class="card"><span class="approval-summary-symbol complete">✓</span><div><small>APPROVED</small><strong id="approvalApprovedCount">0</strong></div></article><article class="card"><span class="approval-summary-symbol rejected">×</span><div><small>REJECTED</small><strong id="approvalRejectedCount">0</strong></div></article></section>
+          <section class="card approval-queue-card"><div class="approval-queue-header"><div><h2 id="approvalQueueTitle">All line items · All approval stages</h2><p id="approvalQueueCaption">All approver values and statuses are selected.</p></div><span class="approval-count-pill" id="approvalVisibleCount">0 items</span></div><div class="table-scroll"><table class="approval-queue-table" id="approvalQueueTable"><thead><tr><th>Request / line item</th><th>Traveler</th><th>Project</th><th>Estimated amount</th><th>Assigned PM</th><th>PM status</th><th>Assigned FM</th><th>FM status</th><th>Overall status</th><th></th></tr></thead><tbody id="approvalQueueRows"></tbody></table></div><div class="approval-empty" id="approvalQueueEmpty" hidden>No line items are available.</div><div class="approval-queue-foot"><span>Full queue view is read-only. Approval actions are available only to the assigned PM or FM.</span></div></section>
+          <footer>Kent Travel Hub <span>·</span> Front-end draft <b>Internal use</b></footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

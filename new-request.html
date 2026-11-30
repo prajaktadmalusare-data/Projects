@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#222046" />
+    <title>New request | Kent Travel Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand-row"><a class="brand" href="index.html"
+          ><img src="assets/kent-logo.png" alt="Kent"
+        /></a><div class="side-label">Travel Hub<small>INTERNAL PORTAL</small></div></div>
+        <nav>
+          <a class="nav-link" href="index.html"><span>⌂</span><b>Home</b></a>
+          <a class="nav-link active" href="new-request.html" aria-current="page"><span>＋</span><b>New request</b></a>
+          <a class="nav-link" href="my-requests.html"><span>▤</span><b>My requests</b></a>
+          <a class="nav-link" href="calendar.html"><span>▦</span><b>Calendar</b></a>
+          <a class="nav-link" href="approvals.html"><span>✓</span><b>Approvals</b></a>
+          <a class="nav-link" href="travel-admin.html"><span>✈</span><b>Travel admin</b></a>
+          <a class="nav-link" href="user-access.html"><span>⚙</span><b>User access</b></a>
+          <a class="nav-link" href="reconciliation.html"><span>↻</span><b>Reconciliation</b></a>
+          <a class="nav-link" href="reports.html"><span>▥</span><b>Reports</b></a>
+          <a class="nav-link" href="notifications.html"><span>♧</span><b>Notifications</b></a>
+        </nav>
+        <div class="side-bottom">
+          <div class="help"><i class="help-mark">?</i><span><strong>Need help?</strong><small>Contact the travel desk</small></span></div>
+          <div class="profile">
+            <i>PM</i><span><strong>Pooja Malusare</strong><small>Employee</small></span>
+          </div>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+          <div>
+            Kent <span>/</span> Travel Hub <span>/</span> <b>New request</b>
+          </div>
+          <div class="top-right">
+            <time></time><a href="notifications.html">♧</a><i>PM</i>
+          </div>
+        </header>
+        <div class="content">
+          <div class="page-title">
+            <div>
+              <small>NEW REQUEST</small>
+              <h1>New request</h1>
+              <p>Share your trip details for review.</p>
+            </div>
+          </div>
+          <form id="travel-form" class="form-layout">
+            <div>
+              <section class="card form-card">
+                <header>
+                  <i>00</i
+                  ><span
+                    ><h2>Traveler profile</h2>
+                    <small
+                      >Confirm the contact details used for this request.</small
+                    ></span
+                  >
+                </header>
+                <div class="formgrid">
+                  <label
+                    >Full name <em>*</em
+                    ><input
+                      required
+                      value="Pooja Malusare"
+                      autocomplete="name" /></label
+                  ><label>Designation<input placeholder="Your role" /></label
+                  ><label
+                    >Employee number<input
+                      placeholder="Company employee number" /></label
+                  ><label
+                    >Mobile number<input
+                      type="tel"
+                      placeholder="Include country code" /></label
+                  ><label class="wide"
+                    >Office email <em>*</em
+                    ><input
+                      required
+                      type="email"
+                      value="pooja.malusare@kent.example"
+                      autocomplete="email"
+                  /></label>
+                </div>
+              </section>
+              <section class="card form-card">
+                <header>
+                  <i>01</i
+                  ><span
+                    ><h2>Trip basics</h2>
+                    <small
+                      >Choose trip type, destination, and dates.</small
+                    ></span
+                  >
+                </header>
+                <fieldset class="triptypes">
+                  <legend>Travel type</legend>
+                  <label
+                    ><input
+                      type="radio"
+                      name="type"
+                      value="Domestic"
+                      checked
+                    /><span
+                      ><b>⌂</b><strong>Domestic</strong
+                      ><small>Within your home country</small></span
+                    ></label
+                  ><label
+                    ><input
+                      type="radio"
+                      name="type"
+                      value="International"
+                    /><span
+                      ><b>◎</b><strong>International</strong
+                      ><small>Outside your home country</small></span
+                    ></label
+                  >
+                </fieldset>
+                <div class="formgrid">
+                  <label
+                    >Destination <em>*</em
+                    ><input
+                      required
+                      name="destination"
+                      placeholder="City or country" /></label
+                  ><label
+                    >Business purpose <em>*</em
+                    ><input
+                      required
+                      name="purpose"
+                      placeholder="e.g. Client workshop" /></label
+                  ><label
+                    >Departure date <em>*</em
+                    ><input required type="date" name="departure" /></label
+                  ><label
+                    >Return date <em>*</em
+                    ><input required type="date" name="return" /></label
+                  ><label class="wide"
+                    >Itinerary or key stops <small>Optional</small
+                    ><textarea
+                      rows="3"
+                      placeholder="Cities, sites, or routing notes"
+                    ></textarea>
+                  </label>
+                </div>
+              </section>
+              <section class="card form-card">
+                <header>
+                  <i>02</i
+                  ><span
+                    ><h2>Project and cost</h2>
+                    <small
+                      >Give reviewers the business and budget context.</small
+                    ></span
+                  >
+                </header>
+                <div class="formgrid">
+                  <label
+                    >Line manager <em>*</em
+                    ><input
+                      required
+                      placeholder="Name or select approver" /></label
+                  ><label
+                    >Project manager <em>*</em
+                    ><input
+                      required
+                      placeholder="Name or select approver" /></label
+                  ><label
+                    >Project code<input placeholder="e.g. PRJ-1042" /></label
+                  ><label
+                    >Task number<input placeholder="e.g. TASK-204" /></label
+                  ><label
+                    >Task cost type<select>
+                      <option>Choose cost type</option>
+                      <option>Billable</option>
+                      <option>Non-billable</option>
+                    </select></label
+                  ><label
+                    >Estimated cost<span class="combo"
+                      ><select aria-label="Currency">
+                        <option>AED</option>
+                        <option>USD</option>
+                        <option>GBP</option>
+                        <option>EUR</option>
+                        <option>INR</option></select
+                      ><input type="number" min="0" placeholder="0.00" /></span
+                  ></label>
+                </div>
+              </section>
+              <section class="card form-card international" hidden>
+                <header>
+                  <i>03</i
+                  ><span
+                    ><h2>International details</h2>
+                    <small>Coordinate applicable requirements.</small></span
+                  >
+                </header>
+                <div class="formgrid">
+                  <label
+                    >Visa situation<select>
+                      <option>To be confirmed</option>
+                      <option>New visa required</option>
+                      <option>Valid visa held</option>
+                      <option>Visa not required</option>
+                    </select></label
+                  ><label
+                    >Visa verification<select>
+                      <option>Not yet verified</option>
+                      <option>Verification in progress</option>
+                      <option>Verified by travel team</option>
+                    </select></label
+                  ><label
+                    >Countries and nights<input
+                      placeholder="e.g. Singapore · 4 nights" /></label
+                  ><label
+                    >Forex estimate<span class="combo"
+                      ><select>
+                        <option>USD</option>
+                        <option>EUR</option>
+                        <option>AED</option></select
+                      ><input
+                        type="number"
+                        min="0"
+                        placeholder="Amount" /></span></label
+                  ><label class="wide"
+                    >Host-provided support<input
+                      placeholder="Accommodation, meals, or local transport" /></label
+                  ><label class="check wide"
+                    ><input type="checkbox" /> Insurance information may be
+                    required for this destination.</label
+                  >
+                </div>
+              </section>
+              <div class="form-actions">
+                <a class="button quiet" href="index.html">Cancel</a
+                ><button
+                  class="button outline"
+                  type="button"
+                  data-demo="Draft saved in this browser session."
+                >
+                  Save draft</button
+                ><button class="button primary" type="submit">
+                  Review request →
+                </button>
+              </div>
+            </div>
+            <aside class="card form-aside">
+              <i>✦</i>
+              <h3>Before you submit</h3>
+              <ul>
+                <li>Add a clear business purpose.</li>
+                <li>Check project and task details.</li>
+                <li>Review everything before sending.</li>
+              </ul>
+              <p>
+                ⓘ Passport and ID numbers are omitted. Confirm any sensitive
+                fields and access rules before backend implementation.
+              </p>
+            </aside>
+          </form>
+          <footer>
+            Kent Travel Hub <span>·</span> Front-end draft <b>Internal use</b>
+          </footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

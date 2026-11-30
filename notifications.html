@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#222046" />
+    <title>Notifications | Kent Travel Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand-row"><a class="brand" href="index.html"
+          ><img src="assets/kent-logo.png" alt="Kent"
+        /></a><div class="side-label">Travel Hub<small>INTERNAL PORTAL</small></div></div>
+        <nav>
+          <a class="nav-link" href="index.html"><span>⌂</span><b>Home</b></a>
+          <a class="nav-link" href="new-request.html"><span>＋</span><b>New request</b></a>
+          <a class="nav-link" href="my-requests.html"><span>▤</span><b>My requests</b></a>
+          <a class="nav-link" href="calendar.html"><span>▦</span><b>Calendar</b></a>
+          <a class="nav-link" href="approvals.html"><span>✓</span><b>Approvals</b></a>
+          <a class="nav-link" href="travel-admin.html"><span>✈</span><b>Travel admin</b></a>
+          <a class="nav-link" href="user-access.html"><span>⚙</span><b>User access</b></a>
+          <a class="nav-link" href="reconciliation.html"><span>↻</span><b>Reconciliation</b></a>
+          <a class="nav-link" href="reports.html"><span>▥</span><b>Reports</b></a>
+          <a class="nav-link active" href="notifications.html" aria-current="page"><span>♧</span><b>Notifications</b></a>
+        </nav>
+        <div class="side-bottom">
+          <div class="help"><i class="help-mark">?</i><span><strong>Need help?</strong><small>Contact the travel desk</small></span></div>
+          <div class="profile">
+            <i>PM</i><span><strong>Pooja Malusare</strong><small>Employee</small></span>
+          </div>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+          <div>
+            Kent <span>/</span> Travel Hub <span>/</span> <b>Notifications</b>
+          </div>
+          <div class="top-right">
+            <time></time><a href="notifications.html">♧</a><i>PM</i>
+          </div>
+        </header>
+        <div class="content">
+          <div class="page-title">
+            <div>
+              <small>NOTIFICATIONS</small>
+              <h1>Notifications</h1>
+              <p>Updates and actions related to your travel.</p>
+            </div>
+          </div>
+          <section class="card notifications">
+            <div class="card-head">
+              <div>
+                <small>RECENT ACTIVITY</small>
+                <h2>Stay up to date</h2>
+                <p>Notices for important travel milestones.</p>
+              </div>
+              <button class="button quiet" id="markRead">
+                Mark all as read
+              </button>
+            </div>
+            <article>
+              <i>✓</i>
+              <div>
+                <b>Request approved</b>
+                <p>Doha request TR-2026-0142 moved to the travel desk.</p>
+                <small>Today · 10:20 AM</small>
+              </div>
+              <span></span>
+            </article>
+            <article>
+              <i class="amber">!</i>
+              <div>
+                <b>Supporting document requested</b>
+                <p>Add the requested document for Dubai · TR-2026-0136.</p>
+                <small>Yesterday · 3:42 PM</small>
+              </div>
+              <span></span>
+            </article>
+            <article>
+              <i class="purple">◷</i>
+              <div>
+                <b>Approval assigned</b>
+                <p>Singapore · TR-2026-0148 is ready for your review.</p>
+                <small>24 Nov · 9:15 AM</small>
+              </div>
+              <span></span>
+            </article>
+            <article>
+              <i>↻</i>
+              <div>
+                <b>Reconciliation due</b>
+                <p>
+                  Submit expense and forex details for Muscat · TR-2026-0121.
+                </p>
+                <small>23 Nov · 8:00 AM</small>
+              </div>
+              <span></span>
+            </article>
+          </section>
+          <footer>
+            Kent Travel Hub <span>·</span> Front-end draft <b>Internal use</b>
+          </footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

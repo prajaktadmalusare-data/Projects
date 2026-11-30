@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#222046" />
+    <title>My requests | Kent Travel Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand-row"><a class="brand" href="index.html"
+          ><img src="assets/kent-logo.png" alt="Kent"
+        /></a><div class="side-label">Travel Hub<small>INTERNAL PORTAL</small></div></div>
+        <nav>
+          <a class="nav-link" href="index.html"><span>⌂</span><b>Home</b></a>
+          <a class="nav-link" href="new-request.html"><span>＋</span><b>New request</b></a>
+          <a class="nav-link active" href="my-requests.html" aria-current="page"><span>▤</span><b>My requests</b></a>
+          <a class="nav-link" href="calendar.html"><span>▦</span><b>Calendar</b></a>
+          <a class="nav-link" href="approvals.html"><span>✓</span><b>Approvals</b></a>
+          <a class="nav-link" href="travel-admin.html"><span>✈</span><b>Travel admin</b></a>
+          <a class="nav-link" href="user-access.html"><span>⚙</span><b>User access</b></a>
+          <a class="nav-link" href="reconciliation.html"><span>↻</span><b>Reconciliation</b></a>
+          <a class="nav-link" href="reports.html"><span>▥</span><b>Reports</b></a>
+          <a class="nav-link" href="notifications.html"><span>♧</span><b>Notifications</b></a>
+        </nav>
+        <div class="side-bottom">
+          <div class="help"><i class="help-mark">?</i><span><strong>Need help?</strong><small>Contact the travel desk</small></span></div>
+          <div class="profile">
+            <i>PM</i><span><strong>Pooja Malusare</strong><small>Employee</small></span>
+          </div>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+          <div>
+            Kent <span>/</span> Travel Hub <span>/</span> <b>My requests</b>
+          </div>
+          <div class="top-right">
+            <time></time><a href="notifications.html">♧</a><i>PM</i>
+          </div>
+        </header>
+        <div class="content">
+          <div class="page-title">
+            <div>
+              <small>MY REQUESTS</small>
+              <h1>My requests</h1>
+              <p>Follow each trip from request through closeout.</p>
+            </div>
+            <a class="button primary" href="new-request.html">＋ New request</a>
+          </div>
+          <section class="card table-card">
+            <div class="table-head">
+              <div>
+                <small>TRAVEL REGISTER</small>
+                <h2>All requests</h2>
+                <p>Example records for the front-end draft.</p>
+              </div>
+              <div class="controls">
+                <label
+                  >⌕
+                  <input
+                    type="search"
+                    placeholder="Search destination or ID"
+                    data-search="requests" /></label
+                ><select data-filter="requests">
+                  <option value="all">All statuses</option>
+                  <option>Pending approval</option>
+                  <option>Returned</option>
+                  <option>Approved</option>
+                  <option>In administration</option>
+                  <option>Reconciliation Due</option>
+                  <option>Closed</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table id="requests">
+                <thead>
+                  <tr>
+                    <th>Destination / purpose</th>
+                    <th>Travel dates</th>
+                    <th>Type</th>
+                    <th>Request ID</th>
+                    <th>Status</th>
+                    <th>Next step</th>
+                    <th>Bookings</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><b>Singapore</b><small>Project delivery</small></td>
+                    <td>28 Nov – 02 Dec</td>
+                    <td>International</td>
+                    <td>TR-2026-0148</td>
+                    <td><em class="review">Pending approval</em></td>
+                    <td>Manager review</td>
+                    <td><a class="text-action" href="my-bookings.html?request=TR-2026-0148">View status</a></td>
+                    <td><a href="request-detail.html">→</a></td>
+                  </tr>
+                  <tr>
+                    <td><b>Doha</b><small>Client workshop</small></td>
+                    <td>04 – 06 Dec</td>
+                    <td>International</td>
+                    <td>TR-2026-0142</td>
+                    <td><em class="approved">Approved</em></td>
+                    <td>Travel desk review</td>
+                    <td><a class="text-action" href="my-bookings.html?request=TR-2026-0142">View status</a></td>
+                    <td><a href="request-detail.html">→</a></td>
+                  </tr>
+                  <tr>
+                    <td><b>Dubai</b><small>Team planning</small></td>
+                    <td>08 – 10 Dec</td>
+                    <td>Domestic</td>
+                    <td>TR-2026-0136</td>
+                    <td><em class="admin">In administration</em></td>
+                    <td>Document requested</td>
+                    <td><a class="text-action" href="my-bookings.html?request=TR-2026-0136">View status</a></td>
+                    <td><a href="request-detail.html">→</a></td>
+                  </tr>
+                  <tr>
+                    <td><b>Muscat</b><small>Site visit</small></td>
+                    <td>20 – 23 Nov</td>
+                    <td>International</td>
+                    <td>TR-2026-0121</td>
+                    <td><em class="closeout">Reconciliation Due</em></td>
+                    <td>Expense evidence</td>
+                    <td><a class="text-action" href="my-bookings.html?request=TR-2026-0121">View status</a></td>
+                    <td><a href="request-detail.html">→</a></td>
+                  </tr>
+                  <tr>
+                    <td><b>Riyadh</b><small>Client review</small></td>
+                    <td>16 – 19 Nov</td>
+                    <td>International</td>
+                    <td>TR-2026-0118</td>
+                    <td><em class="closed">Closed</em></td>
+                    <td>Complete</td>
+                    <td><a class="text-action" href="my-bookings.html?request=TR-2026-0118">View status</a></td>
+                    <td><a href="request-detail.html">→</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="table-foot">
+              Showing 5 sample requests <span>Updated just now</span>
+            </div>
+          </section>
+          <footer>
+            Kent Travel Hub <span>·</span> Front-end draft <b>Internal use</b>
+          </footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

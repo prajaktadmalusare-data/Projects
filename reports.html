@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#222046" />
+    <title>Reports | Kent Travel Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand-row"><a class="brand" href="index.html"
+          ><img src="assets/kent-logo.png" alt="Kent"
+        /></a><div class="side-label">Travel Hub<small>INTERNAL PORTAL</small></div></div>
+        <nav>
+          <a class="nav-link" href="index.html"><span>⌂</span><b>Home</b></a>
+          <a class="nav-link" href="new-request.html"><span>＋</span><b>New request</b></a>
+          <a class="nav-link" href="my-requests.html"><span>▤</span><b>My requests</b></a>
+          <a class="nav-link" href="calendar.html"><span>▦</span><b>Calendar</b></a>
+          <a class="nav-link" href="approvals.html"><span>✓</span><b>Approvals</b></a>
+          <a class="nav-link" href="travel-admin.html"><span>✈</span><b>Travel admin</b></a>
+          <a class="nav-link" href="user-access.html"><span>⚙</span><b>User access</b></a>
+          <a class="nav-link" href="reconciliation.html"><span>↻</span><b>Reconciliation</b></a>
+          <a class="nav-link active" href="reports.html" aria-current="page"><span>▥</span><b>Reports</b></a>
+          <a class="nav-link" href="notifications.html"><span>♧</span><b>Notifications</b></a>
+        </nav>
+        <div class="side-bottom">
+          <div class="help"><i class="help-mark">?</i><span><strong>Need help?</strong><small>Contact the travel desk</small></span></div>
+          <div class="profile">
+            <i>PM</i><span><strong>Pooja Malusare</strong><small>Employee</small></span>
+          </div>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+          <div>
+            Kent <span>/</span> Travel Hub <span>/</span> <b>Reports</b>
+          </div>
+          <div class="top-right">
+            <time></time><a href="notifications.html">♧</a><i>PM</i>
+          </div>
+        </header>
+        <div class="content">
+          <div class="page-title">
+            <div>
+              <small>REPORTS</small>
+              <h1>Reports</h1>
+              <p>A clear view of requests, trips, and closeout work.</p>
+            </div>
+          </div>
+          <div class="report-filters card">
+            <label>Departure from<input id="fromDate" type="date" /></label
+            ><label>Departure to<input id="toDate" type="date" /></label
+            ><label
+              >Status<select id="reportStatus">
+                <option value="all">All statuses</option>
+                <option>Pending approval</option>
+                <option>Approved</option>
+                <option>In administration</option>
+                <option>Reconciliation Due</option>
+                <option>Closed</option>
+              </select></label
+            ><label
+              >Trip type<select id="reportType">
+                <option value="all">All types</option>
+                <option>Domestic</option>
+                <option>International</option>
+              </select></label
+            ><button class="button quiet" id="clearReport">Clear</button>
+          </div>
+          <div class="report-metrics">
+            <div class="card">
+              <small>REQUESTS IN VIEW</small><strong id="total">5</strong>
+            </div>
+            <div class="card">
+              <small>AWAITING APPROVAL</small><strong id="awaitingApproval">1</strong>
+            </div>
+            <div class="card">
+              <small>UPCOMING TRIPS</small><strong id="upcomingTrips">3</strong>
+            </div>
+            <div class="card">
+              <small>RECONCILIATION DUE</small><strong id="reconciliationDue">1</strong>
+            </div>
+          </div>
+          <div class="columns report-charts">
+            <section class="card">
+              <small>WORKFLOW SNAPSHOT</small>
+              <h2>Requests by status</h2>
+              <div class="bar-chart" id="statusChart">
+                <label
+                  >Pending approval <i><b style="width: 100%"></b></i>1</label
+                ><label
+                  >Approved <i><b style="width: 100%"></b></i>1</label
+                ><label
+                  >In administration <i><b style="width: 100%"></b></i>1</label
+                ><label
+                  >Reconciliation due <i><b style="width: 100%"></b></i>1</label
+                ><label
+                  >Closed <i><b style="width: 100%"></b></i>1</label
+                >
+              </div>
+            </section>
+            <section class="card tripmix">
+              <small>TRIP TYPE</small>
+              <h2>Domestic & international</h2>
+              <div class="donut">
+                <b><span id="mixTotal">5</span><small>requests</small></b>
+              </div>
+              <p id="mixLegend">● Domestic 1　 ● International 4</p>
+            </section>
+          </div>
+          <section class="card table-card">
+            <div class="table-head">
+              <div>
+                <small>FILTERED REGISTER</small>
+                <h2>Travel register</h2>
+              </div>
+              <div class="controls">
+                <label
+                  >⌕
+                  <input
+                    id="reportSearch"
+                    placeholder="Search ID, traveler, destination" /></label
+                ><button class="button primary" id="exportCsv">
+                  ↓ Export CSV
+                </button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table id="reportTable">
+                <thead>
+                  <tr>
+                    <th>Request ID</th>
+                    <th>Traveler</th>
+                    <th>Destination</th>
+                    <th>Type</th>
+                    <th>Departure</th>
+                    <th>Return</th>
+                    <th>Purpose</th>
+                    <th>Estimated cost</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    data-type="International"
+                    data-status="Pending approval"
+                    data-date="2026-11-28"
+                  >
+                    <td>TR-2026-0148</td>
+                    <td>Ahmed Rahman</td>
+                    <td>Singapore</td>
+                    <td>International</td>
+                    <td>28 Nov 2026</td>
+                    <td>02 Dec 2026</td>
+                    <td>Project delivery</td>
+                    <td>AED 4,800</td>
+                    <td>Pending approval</td>
+                  </tr>
+                  <tr
+                    data-type="International"
+                    data-status="Approved"
+                    data-date="2026-12-04"
+                  >
+                    <td>TR-2026-0142</td>
+                    <td>Pooja Malusare</td>
+                    <td>Doha</td>
+                    <td>International</td>
+                    <td>04 Dec 2026</td>
+                    <td>06 Dec 2026</td>
+                    <td>Client workshop</td>
+                    <td>AED 2,650</td>
+                    <td>Approved</td>
+                  </tr>
+                  <tr
+                    data-type="Domestic"
+                    data-status="In administration"
+                    data-date="2026-12-08"
+                  >
+                    <td>TR-2026-0136</td>
+                    <td>Pooja Malusare</td>
+                    <td>Dubai</td>
+                    <td>Domestic</td>
+                    <td>08 Dec 2026</td>
+                    <td>10 Dec 2026</td>
+                    <td>Team planning</td>
+                    <td>AED 1,250</td>
+                    <td>In administration</td>
+                  </tr>
+                  <tr
+                    data-type="International"
+                    data-status="Reconciliation Due"
+                    data-date="2026-11-20"
+                  >
+                    <td>TR-2026-0121</td>
+                    <td>Omar Haddad</td>
+                    <td>Muscat</td>
+                    <td>International</td>
+                    <td>20 Nov 2026</td>
+                    <td>23 Nov 2026</td>
+                    <td>Site visit</td>
+                    <td>AED 3,100</td>
+                    <td>Reconciliation Due</td>
+                  </tr>
+                  <tr
+                    data-type="International"
+                    data-status="Closed"
+                    data-date="2026-11-16"
+                  >
+                    <td>TR-2026-0118</td>
+                    <td>Pooja Malusare</td>
+                    <td>Riyadh</td>
+                    <td>International</td>
+                    <td>16 Nov 2026</td>
+                    <td>19 Nov 2026</td>
+                    <td>Client review</td>
+                    <td>AED 4,250</td>
+                    <td>Closed</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="source-note">
+              Sample records. Deadlines, approval roles, and policy rules remain
+              company decisions.
+            </p>
+          </section>
+          <footer>
+            Kent Travel Hub <span>·</span> Front-end draft <b>Internal use</b>
+          </footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

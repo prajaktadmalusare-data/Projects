@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#292653"><title>Calendar | Travel Hub</title><link rel="stylesheet" href="styles.css"></head><body><div class="layout"><aside class="sidebar">
+        <div class="brand-row"><a class="brand" href="index.html"
+          ><img src="assets/kent-logo.png" alt="Kent"
+        /></a><div class="side-label">Travel Hub<small>INTERNAL PORTAL</small></div></div>
+        <nav>
+          <a class="nav-link" href="index.html"><span>⌂</span><b>Home</b></a>
+          <a class="nav-link" href="new-request.html"><span>＋</span><b>New request</b></a>
+          <a class="nav-link" href="my-requests.html"><span>▤</span><b>My requests</b></a>
+          <a class="nav-link active" href="calendar.html" aria-current="page"><span>▦</span><b>Calendar</b></a>
+          <a class="nav-link" href="approvals.html"><span>✓</span><b>Approvals</b></a>
+          <a class="nav-link" href="travel-admin.html"><span>✈</span><b>Travel admin</b></a>
+          <a class="nav-link" href="user-access.html"><span>⚙</span><b>User access</b></a>
+          <a class="nav-link" href="reconciliation.html"><span>↻</span><b>Reconciliation</b></a>
+          <a class="nav-link" href="reports.html"><span>▥</span><b>Reports</b></a>
+          <a class="nav-link" href="notifications.html"><span>♧</span><b>Notifications</b></a>
+        </nav>
+        <div class="side-bottom">
+          <div class="help"><i class="help-mark">?</i><span><strong>Need help?</strong><small>Contact the travel desk</small></span></div>
+          <div class="profile">
+            <i>PM</i><span><strong>Pooja Malusare</strong><small>Employee</small></span>
+          </div>
+        </div>
+      </aside><main class="main"><header class="topbar"><button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button><div>Kent <span>/</span> Travel Hub <span>/</span> <b>Calendar</b></div><div class="top-right"><time></time><a href="notifications.html" aria-label="Notifications">♧</a><i>PM</i></div></header><div class="content"><div class="page-title"><div><small>TRAVEL PLANNING</small><h1>Calendar</h1><p>See approved travel and plan coverage across trips and projects.</p></div><a class="button primary" href="new-request.html">＋ New request</a></div><div class="calendar-controls card">
+  <div class="calendar-role"><label for="calendarRole">View calendar as</label><select id="calendarRole"><option value="employee">Employee · Pooja Malusare</option><option value="admin">Administrator · Travel Desk</option><option value="manager">Project manager · Team view</option></select></div>
+  <div class="month-controls"><button class="button outline" id="prevMonth" aria-label="Previous month">←</button><strong id="monthLabel">November 2026</strong><button class="button outline" id="nextMonth" aria-label="Next month">→</button><button class="button quiet" id="todayMonth">Today</button></div>
+  <p class="calendar-scope" id="calendarScope">Your approved and confirmed trips.</p>
+</div>
+<section class="calendar-filters card" aria-label="Filter calendar trips">
+  <label>Date from<input type="date" id="calendarFrom"></label>
+  <label>Date to<input type="date" id="calendarTo"></label>
+  <label id="employeeFilterWrap">Employee<select id="calendarEmployee"><option value="all">All employees</option><option>Pooja Malusare</option><option>Sarah Khan</option><option>Ahmed Rahman</option><option>Lina Joseph</option><option>Maya George</option><option>Daniel Thomas</option></select></label>
+  <label>Destination<input type="search" id="calendarDestination" placeholder="Search destination"></label>
+  <label>Project<select id="calendarProject"><option value="all">All projects</option><option>PRJ-1042</option><option>PRJ-2310</option><option>PRJ-9981</option></select></label>
+  <label>Status<select id="calendarStatus"><option value="all">Approved & confirmed</option><option>Approved</option><option>Confirmed</option></select></label>
+  <button class="button quiet" id="clearCalendarFilters">Clear filters</button>
+</section>
+<div class="calendar-layout">
+  <section class="card month-card"><div class="calendar-weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="calendar-grid" id="calendarGrid" aria-live="polite"></div></section>
+  <aside class="card overlap-card"><small>PROJECT COVERAGE</small><h2>Overlap watch</h2><p>Trips on the same project with dates that overlap.</p><div id="overlapList"></div></aside>
+</div>
+<section class="card calendar-trip-list"><div class="calendar-list-head"><div><small>TRAVEL SCHEDULE</small><h2>Trips in view</h2><p id="calendarResultCount">Approved and confirmed travel</p></div><a class="button outline" href="reports.html">Open reports →</a></div><div class="table-scroll"><table><thead><tr><th>Request</th><th>Employee</th><th>Destination</th><th>Project</th><th>Travel dates</th><th>Status</th><th></th></tr></thead><tbody id="calendarTripRows"></tbody></table></div><div class="calendar-empty" id="calendarEmpty" hidden>No trips match these filters.</div></section>
+<p class="calendar-note">Sample calendar for front-end review. Confirm role access, project ownership, travel statuses, and trip visibility rules before backend implementation.</p><footer>Kent Travel Hub <span>·</span> Front-end draft <b>Internal use</b></footer></div></main></div><div class="toast" role="status" aria-live="polite"></div><script src="app.js"></script></body></html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#292653" />
+    <title>My booking status | Kent Travel Hub</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand-row"><a class="brand" href="index.html"><img src="assets/kent-logo.png" alt="Kent" /></a><div class="side-label">Travel Hub<small>INTERNAL PORTAL</small></div></div>
+        <nav><a class="nav-link" href="index.html"><span>⌂</span><b>Home</b></a><a class="nav-link" href="new-request.html"><span>＋</span><b>New request</b></a><a class="nav-link active" href="my-requests.html" aria-current="page"><span>▤</span><b>My requests</b></a><a class="nav-link" href="calendar.html"><span>▦</span><b>Calendar</b></a><a class="nav-link" href="approvals.html"><span>✓</span><b>Approvals</b></a><a class="nav-link" href="travel-admin.html"><span>✈</span><b>Travel admin</b></a><a class="nav-link" href="user-access.html"><span>⚙</span><b>User access</b></a><a class="nav-link" href="reconciliation.html"><span>↻</span><b>Reconciliation</b></a><a class="nav-link" href="reports.html"><span>▥</span><b>Reports</b></a><a class="nav-link" href="notifications.html"><span>♧</span><b>Notifications</b></a></nav>
+        <div class="side-bottom"><div class="help"><i class="help-mark">?</i><span><strong>Need help?</strong><small>Contact the travel desk</small></span></div><div class="profile"><i>PM</i><span><strong>Pooja Malusare</strong><small>Employee</small></span></div></div>
+      </aside>
+      <main class="main">
+        <header class="topbar"><button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button><div>Kent <span>/</span> Travel Hub <span>/</span> <a href="my-requests.html">My requests</a> <span>/</span> <b>Booking status</b></div><div class="top-right"><time></time><a href="notifications.html" aria-label="Notifications">♧</a><i>PM</i></div></header>
+        <div class="content employee-bookings-content">
+          <div class="page-title employee-bookings-title"><div><small>MY REQUESTS / TRAVEL COORDINATION</small><h1>My booking status</h1><p>See the latest travel arrangements recorded for your request.</p></div><a class="button outline" href="my-requests.html">← Back to my requests</a></div>
+          <section class="card employee-trip-summary"><div class="employee-trip-id"><small>REQUEST</small><strong id="employeeRequestId">TR-2026-0136</strong><span class="employee-approval-pill" id="employeeRequestStatus">In administration</span></div><div class="employee-trip-facts"><div><small>DESTINATION</small><strong id="employeeDestination">Dubai, UAE</strong></div><div><small>TRAVEL DATES</small><strong id="employeeDates">08–10 Dec 2026</strong></div><div><small>PURPOSE / PROJECT</small><strong id="employeePurpose">Project delivery · PRJ-1042</strong></div></div></section>
+          <section class="card employee-readiness"><div class="employee-readiness-icon">✦</div><div class="employee-readiness-main"><small>TRAVEL READINESS</small><strong id="employeeReadiness">In progress</strong><span id="employeeReadinessText">The travel desk is updating your arrangements.</span></div><div class="employee-progress"><div class="employee-progress-track"><span id="employeeProgressBar"></span></div><small id="employeeProgressCount">0 of 0 required arrangements complete</small></div><div class="readiness-steps employee-readiness-steps" id="employeeReadinessSteps" aria-label="Arrangement completion steps"></div></section>
+          <section class="employee-bookings-section"><div class="employee-bookings-heading"><div><small>ARRANGEMENT DETAILS</small><h2>Travel arrangements</h2><p>Status and references last saved by the travel desk.</p></div><span class="employee-readonly-tag">READ ONLY</span></div><div id="employeeBookingList" class="employee-booking-list"></div><div id="employeeApprovalNotice" class="card employee-approval-notice" hidden><span class="employee-notice-icon">◷</span><div><strong>Booking updates will appear after approval</strong><p>Your request is still awaiting approval. The travel desk will add booking details once coordination can begin.</p></div></div></section>
+          <p class="employee-bookings-note">This front-end preview uses sample requests and browser-only demo data. Contact the travel desk if you need to change a booking.</p>
+          <footer>Kent Travel Hub <span>·</span> Front-end draft <b>Internal use</b></footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
